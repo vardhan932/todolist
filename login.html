@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="ind.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+   <form class="myform">
+      <h2 class="form-title" font-size:20px>LOGIN</h2>
+     
+      <div class="input-group">
+        <input type="email" id="email" required>
+        <label>Email</label>
+        <span class="underline"></span>
+      </div>
+      <div class="input-group">
+        <input type="password" id="pass" required>
+        <label>Password</label>
+        <span class="underline"></span>
+      </div>
+      <p font-size:7px>donot have an account please register<a href="index.html">register</a></p>
+      <br>
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </div>
+</div>
+</body>
+<script>
+    
+const form = document.querySelector(".myform");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+   
+    const email = document.getElementById("email").value;
+    const pass = document.getElementById("pass").value;
+
+    fetch("http://localhost:3000/user11/login", {
+        method: "POST",
+        
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({  email: email, password1: pass })
+    })
+    .then(res => res.json())
+    .then(data => {
+      console.log(data);
+     if (data.message === "Login successful") {
+    document.location.href = "https://www.youtube.com";
+
+} else {
+    alert(data.message);
+}
+form.reset();
+
+    })
+    .catch(err => console.error(err));
+});
+    </script>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="ind.css" rel="stylesheet">
+</head>
+<body>
+   <div class="container">
+    <form class="myform">
+      <h2 class="form-title">Register</h2>
+      <div class="input-group">
+        <input type="text"  id="name" required>
+        <label>Name</label>
+        <span class="underline"></span>
+      </div>
+      <div class="input-group">
+        <input type="email" id="email" required>
+        <label>Email</label>
+        <span class="underline"></span>
+      </div>
+      <div class="input-group">
+        <input type="password" id="pass" required>
+        <label>Password</label>
+        <span class="underline"></span>
+      </div>
+      <p font-size:7px>already have an account <a href="login.html">login</a></p>
+      <br>
+      <button type="submit" class="btn">Register</button>
+    </form>
+  </div>
+</body>
+<script>
+   
+const form = document.querySelector(".myform");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name1 = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const pass = document.getElementById("pass").value;
+
+    fetch("http://localhost:3000/user11/root2", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ n1: name1, email: email, password1: pass })
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log(data);
+        alert("Data sent to server");
+        form.reset();
+    })
+    .catch(err => console.error(err));
+});
+    </script>
+</html>
